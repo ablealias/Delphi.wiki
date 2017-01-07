@@ -46,3 +46,29 @@ begin
   end;
 end;
 ````
+
+### Division by Zero Exception Handling Example,
+````
+var
+  number, zero : Integer;
+begin
+  // Try to divide an integer by zero - to raise an exception
+  number := -1;
+  try
+    try
+      zero   := 0;
+      number := 1 div zero;
+      ShowMessage('number / zero = '+IntToStr(number));
+    finally
+      if number = -1 then
+      begin
+        ShowMessage('Number was not assigned a value - using default');
+        number := 0;
+      end;
+    end;
+   except
+      on E : Exception do
+        ShowMessage(E.ClassName+' error raised, with message : '+E.Message);
+   end;
+end;
+````
