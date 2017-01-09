@@ -75,3 +75,101 @@ DLL, these are declared like this:
 TShowForm = procedure;stdcall;
 TShowFormModal = function :integer;stdcall;
 ````
+We now need to create an instance of these two types, which we will do in the private part of our main class.
+`ShowForm : TShowForm;`
+`ShowFormModal : TShowFormModal;`
+At present a call to either of these functions would result in an access violation as they do not actually point
+to anything. The next step therefore is to load the DLL and make our two functions point to the corresponding
+ones in the DLL, this is done like so
+````
+DLLHandle := LoadLibrary('Project1dll.dll');
+if DLLHandle <> 0 then
+begin
+@ShowForm := GetProcAddress(DLLHandle, 'ShowDllForm');
+@ShowFormModal := GetProcAddress(DLLHandle,
+'ShowDllFormModal');
+end;
+````
+All we are doing here is loading the dll into memory (**`LoadLibrary`**) and then getting the address
+(**`GetProcAddress`**) of the two functions that we wish to call. We can now call _ShowForm_ and _ShowFormModal_ as
+if they were standard procedures.
+When we have finished using the DLL we need to remove it from memory, this is done like:
+**`FreeLibrary(DLLHandle);`**
+When the DLL is unloaded you must make sure that you never try to call any of the functions contained in it,
+otherwise you'll be greeted with an access violation.
+### Static vs. Dynamic Dynamic Link Library Loading - A Comparison
+_**should you use static or dynamic DLL loading?.**_
+Before you can call routines defined in DLL, you must import them. Functions exported from a DLL can be
+imported in two ways: by declaring an `external procedure` or `function (static)`, or by direct calls to DLL
+specific API functions (dynamic). Let's create a simple DLL. Here's the code to the "circle.dll" exporting one
+function "CircleArea" which calculates the area of a circle using the given radius:
+````
+library circle;
+uses
+SysUtils, Classes, Math;
+{$R *.res}
+function CircleArea(const radius : double) : double; stdcall;
+begin
+result := radius * radius * PI;
+end;
+exports CircleArea;
+begin
+end.
+````
+### Static Loading
+The simplest way to import a procedure or function is to declare it using the external directive:
+function CircleArea(const radius : double) : double; stdcall external 'circle.dll';
+If you include this declaration in the interface part of a unit, circle.dll is loaded once, when the program
+starts. Throughout execution of the program, the function CircleArea is available to all units that use the unit
+where the above declaration is.
+### Dynamic Loading
+You can access routines in a library through direct calls to Win32 APIs, including `LoadLibrary`, `FreeLibrary`,
+and `GetProcAddress`. These functions are declared in `Windows.pas`.
+Here's how to call the CircleArea function using dynamic loading:
+````
+type
+TCircleAreaFunc = function (const radius: double) : double; stdcall;
+var
+dllHandle : cardinal;
+circleAreaFunc : TCircleAreaFunc;
+begin
+dllHandle := LoadLibrary('circle.dll') ;
+if dllHandle <> 0 then
+begin
+  @circleAreaFunc := GetProcAddress(dllHandle, 'CircleArea') ;
+  if Assigned (circleAreaFunc) then
+    circleAreaFunc(15) ; //call the function
+  else
+    ShowMessage('"CircleArea" function not found') ;
+  FreeLibrary(dllHandle) ;
+end
+else
+begin
+  ShowMessage('circle.dll not found / not loaded') ;
+end;
+end;
+````
+When you import using dynamic loading, the DLL is not loaded until the call to `LoadLibrary`. The library is
+unloaded by the call to `FreeLibrary`.
+With static loading the DLL will be loaded and its initialization sections will execute before the calling
+application's initialization sections are executed. With dynamic loading, this is reversed.
+### Static or Dynamic PROS & CONS
+**Static loading PROS:**
+* More easy for a beginner developer, no "ugly" API calls.
+* DLLs loaded once, when the program starts.
+### Static loading CONS:
+* The application will NOT start if any DLLs are missing (cannot be found). When you run the program you
+will see an ugly message: "This application has failed to start because 'missing.dll' was not found. Re-installing
+the application may fix this problem".
+* More memory used, as all DLLs are loaded even if you will not use some of the functions.
+By design the DLL `search order with static linking includes: the directory from which the application loaded,
+the system directory, the Windows directory, directories listed in the PATH environment variable.`
+Note also that the search order might be different for various Windows versions.
+The safest is to always expect to have all the DLLs in the directory where the calling application is.
+**Dynamic loading PROS:**
+* You can run your program even when some of the libraries it uses are not present.
+* Smaller memory consumption - DLLs used when needed.
+* You can specify the full path to the DLL.
+* Use for functionality that is rarely needed by the application.
+* Could be used for modular applications. The application only exposes (loads) modules (dlls) "approved" for
+the user.
