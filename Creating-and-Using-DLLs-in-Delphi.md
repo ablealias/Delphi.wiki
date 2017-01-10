@@ -157,7 +157,7 @@ application's initialization sections are executed. With dynamic loading, this i
 **Static loading PROS:**
 * More easy for a beginner developer, no "ugly" API calls.
 * DLLs loaded once, when the program starts.
-### Static loading CONS:
+**Static loading CONS:**
 * The application will NOT start if any DLLs are missing (cannot be found). When you run the program you
 will see an ugly message: "This application has failed to start because 'missing.dll' was not found. Re-installing
 the application may fix this problem".
