@@ -34,3 +34,19 @@ Static methods on the other hand have no virtual or override declaration. You ca
 Virtual and dynamic methods can be used interchangeably. They differ only in their treatment by the compiler and runtime library. `Delphi's help explains that dynamic methods have their implementation resolved at compile time and run slightly faster, whereas virtual methods are resolved at runtime, resulting in slightly slower access but a smaller compiled program.` Virtual is usually the preferred declaration. Delphi's help suggests using dynamic when you have a base class with many descendants that may not override the method.
 
 The **`inherited`** directive lets you refer back to a property or method as it was declared in the parent class. This is most often used in the implementation of an override method, to call the inherited method of the parent class and then supplement its behavior.
+
+### Abstract Methods
+**Abstract** is used in base classes to declare a method in the interface and defer its implementation to a descendant class. I.e. it defines an interface, but not the underlying operation. Abstract must be used with the virtual or dynamic directive. `Abstract methods are never implemented in the base class and must be implemented in descendant classes to be used.` A runtime error occurs if you try to execute an abstract method that is not overridden. `Calling inherited within the override implementation of an abstract method will also result in a runtime error, since there is no inherited behavior.`
+
+### Messages
+Delphi's handling of Windows messages is a special case of virtual methods. Message handlers are implemented in classes that descend from TControl. I.e classes that have a handle and can receive messages. Message handlers are always virtual and can be declared in the private part of a class interface, yet still allow the inherited method to be called. Inherited in a message handler just uses the keyword inherited, there is no need to supply the name of the method to call.
+
+### Events
+**Events** are also an important characteristic of Delphi, since they let you delegate extensible behaviour to instances of a class. Events are properties that refer to a method of another object. Events are not inherited in Delphi 1; Delphi 2 extends this behaviour to let you use inherited in an event. . Inherited in an event handler just uses the keyword inherited, there is no need to supply the name of the method to call.
+Events are particularly important to component developers, since they provide a hook for the user of the component to modify its behaviour in a way that may not be foreseen at the time the component is written.
+
+### Constructors and Destructors
+The constructor and destructor are two special types of methods. The constructor initializes a class instance (allocates memory initialized to 0) and returns a reference (pointer) to the object. The destructor deallocates memory used by the object (but not the memory of other objects created by the object).
+Classes descended from TObject have a static constructor, Create, and a virtual destructor Destroy.
+TComponent introduces a new public property, the Owner of the component and this must be initialized in the constructor. TComponent's constructor is declared virtual, i.e. it can be overridden in descendant classes.
+It is essential when you override a virtual constructor or destructor in a TComponent descendant to include a call to the inherited method.
