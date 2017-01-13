@@ -21,3 +21,5 @@
 [Strict Visibility Specifiers in Delphi](https://github.com/ablealias/Delphi/wiki/Strict-Visibility-Specifiers-in-Delphi)
 
 [What is heap and stack in Delphi](https://github.com/ablealias/Delphi/wiki/What-is-heap-and-stack-in-Delphi)
+
+[Key Elements of Delphi Class Definitions](https://github.com/ablealias/Delphi/wiki/Key-Elements-of-Delphi-Class-Definitions)
