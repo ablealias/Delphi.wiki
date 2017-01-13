@@ -19,3 +19,18 @@ Encapsulation or information hiding is essential to object orientation, so `Prot
 `Protected parts are visible only to descendant classes, or to other classes defined in the same unit.`
 `Private parts are visible only to the defining class, or to other classes defined in the same unit.`
 It's important to note that once something is given public or published scope, it cannot be hidden in descendant classes.
+
+### Static, Virtual and Dynamic Methods; Override and Inherited 
+Methods declared as **`virtual`** or **`dynamic`** let you change their behavior using override in a descendant class. 
+
+You're unlikely to see a virtual method in the private part of a class, since it could only be overridden in the same unit, although Delphi's compiler doesn't stop you from doing this.
+
+Override indicates that your new method replaces the method of the same name from the parent class. The override must be declared with the same name and parameters as the original method.
+
+When a method is overridden, a call to the parent class's method actually executes the override method in the real class of the object.
+
+Static methods on the other hand have no virtual or override declaration. You can replace a method of a class in a descendant class by redeclaring another method, however this is not object oriented. If you reference your descendant class as the parent type and try to call the replaced method, the static method of the parent class is executed. So in most cases, it's a bad idea to replace a static method.
+
+Virtual and dynamic methods can be used interchangeably. They differ only in their treatment by the compiler and runtime library. `Delphi's help explains that dynamic methods have their implementation resolved at compile time and run slightly faster, whereas virtual methods are resolved at runtime, resulting in slightly slower access but a smaller compiled program.` Virtual is usually the preferred declaration. Delphi's help suggests using dynamic when you have a base class with many descendants that may not override the method.
+
+The **`inherited`** directive lets you refer back to a property or method as it was declared in the parent class. This is most often used in the implementation of an override method, to call the inherited method of the parent class and then supplement its behavior.
