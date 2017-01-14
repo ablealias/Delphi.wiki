@@ -148,3 +148,10 @@ end;
 When you use Direct Assignment to assign _MyInterface to MyClass_, the method **_AddRef** gets called automatically by Delphi. This says to MyClass, _"Hey, an interface is referencing you! Were going to increment your reference count."_
 
 You may be wondering about the **_Release** method that is implemented by _TInterfacedObject_. The _Release method automatically gets called for each interface assigned to a class that falls out of scope. Obviously, at the end of procedure DoThis, the program execution is going to return whence it came, therefore, your local class and interface declarations fall out of the scope in which they were declared. Since we have two interfaces defined, _Release will get called how many times? The answer is a bright shiny "2"! **`And once our reference count hits zero, then MyClass is automatically freed by Delphi. How nice and clean!`**
+
+### What is implements directive?
+**`Implements`** directive allows you to implement your methods using a separate object instantiated within the class itself. Better way to explain this is shown in the flow chart shown below:
+![](http://0.tqn.com/d/delphi/1/S/S/8/120704_1.gif)
+Notice that _TMyClass_ never actually implements the procedure _Something_, even though _IMyInterface_ has been assigned to it. What we are doing is saying to Delphi: "_Hey, I'm not going to personally implement this procedure, but I know of a class that does. TMyImplementClass will implement this procedure for me!_"
+
+_TMyImplementClass_ is literally defined as just "class", not “class(TInterfacedObject, IMyInterface)”. The benefit of using **_this type of structure is that you can centralize all of your interfaces and the classes that implement the interface methods into a single class that contains only properties_**. This will allow you to keep your classes separate rather than having a giant class that implements the methods of a couple interfaces. The source code can become unwieldy and very annoying when you want only part of the class functionality, but you are forced to instantiate the entire class for just a few of it's methods. 
