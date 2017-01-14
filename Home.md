@@ -23,3 +23,7 @@
 [What is heap and stack in Delphi](https://github.com/ablealias/Delphi/wiki/What-is-heap-and-stack-in-Delphi)
 
 [Key Elements of Delphi Class Definitions](https://github.com/ablealias/Delphi/wiki/Key-Elements-of-Delphi-Class-Definitions)
+
+[Interface in Delphi](https://github.com/ablealias/Delphi/wiki/Interface-in-Delphi)
+
+[Introduction to COM Programming in Delphi](https://github.com/ablealias/Delphi/wiki/Introduction-to-COM-Programming-in-Delphi)
