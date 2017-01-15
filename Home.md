@@ -33,3 +33,5 @@
 17. [Class References (Class of Type) in Delphi](https://github.com/ablealias/Delphi/wiki/Class-References-(Class-of-Type)-in-Delphi)
 
 18. [Class Operators (is & as) in Delphi](https://github.com/ablealias/Delphi/wiki/Class-Operators-(is-&-as)-in-Delphi)
+
+19. [FastMM Memory Manager in Delphi](https://github.com/ablealias/Delphi/wiki/FastMM-Memory-Manager-in-Delphi)
