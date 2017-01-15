@@ -1,5 +1,5 @@
 ### The is Operator
-The **_is_** operator, which performs `**dynamic type checking**`, is used to verify the actual runtime class of an object. The expression:
+The **_is_** operator, which performs **`dynamic type checking`**, is used to verify the actual runtime class of an object. The expression:
 **_object is class_**
 returns **_True_** if object is an instance of the class denoted by class or one of its descendants, and **_False_** otherwise. (If object is **_nil_**, _the result is False_.)
 example,
