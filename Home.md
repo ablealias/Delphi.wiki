@@ -29,3 +29,5 @@
 [Introduction to COM Programming in Delphi](https://github.com/ablealias/Delphi/wiki/Introduction-to-COM-Programming-in-Delphi)
 
 [Records in Delphi](https://github.com/ablealias/Delphi/wiki/Records-in-Delphi)
+
+[Class References (Class of Type) in Delphi](https://github.com/ablealias/Delphi/wiki/Class-References-(Class-of-Type)-in-Delphi)
