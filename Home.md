@@ -1,10 +1,10 @@
-[Constructor Function in Delphi](https://github.com/ablealias/Delphi/wiki/Constructor-Function-in-Delphi)
+1. [Constructor Function in Delphi](https://github.com/ablealias/Delphi/wiki/Constructor-Function-in-Delphi)
 
-[Destructor Function in Delphi](https://github.com/ablealias/Delphi/wiki/Destructor-Function-in-Delphi)
+2. [Destructor Function in Delphi](https://github.com/ablealias/Delphi/wiki/Destructor-Function-in-Delphi)
 
-[Creating and Using DLLs in Delphi](https://github.com/ablealias/Delphi/wiki/Creating-and-Using-DLLs-in-Delphi)
+3. [Creating and Using DLLs in Delphi](https://github.com/ablealias/Delphi/wiki/Creating-and-Using-DLLs-in-Delphi)
 
-[Exception Handling in Delphi](https://github.com/ablealias/Delphi/wiki/Exception-Handling-in-Delphi)
+4. [Exception Handling in Delphi](https://github.com/ablealias/Delphi/wiki/Exception-Handling-in-Delphi)
 
 [Forward Declarations in Delphi](https://github.com/ablealias/Delphi/wiki/Forward-Declarations-in-Delphi)
 
