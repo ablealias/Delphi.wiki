@@ -27,3 +27,5 @@
 [Interface in Delphi](https://github.com/ablealias/Delphi/wiki/Interface-in-Delphi)
 
 [Introduction to COM Programming in Delphi](https://github.com/ablealias/Delphi/wiki/Introduction-to-COM-Programming-in-Delphi)
+
+[Records in Delphi](https://github.com/ablealias/Delphi/wiki/Records-in-Delphi)
