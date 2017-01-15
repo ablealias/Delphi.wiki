@@ -31,3 +31,5 @@
 [Records in Delphi](https://github.com/ablealias/Delphi/wiki/Records-in-Delphi)
 
 [Class References (Class of Type) in Delphi](https://github.com/ablealias/Delphi/wiki/Class-References-(Class-of-Type)-in-Delphi)
+
+[Class Operators (is & as) in Delphi](https://github.com/ablealias/Delphi/wiki/Class-Operators-(is-&-as)-in-Delphi)
