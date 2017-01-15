@@ -35,3 +35,6 @@
 18. [Class Operators (is & as) in Delphi](https://github.com/ablealias/Delphi/wiki/Class-Operators-(is-&-as)-in-Delphi)
 
 19. [FastMM Memory Manager in Delphi](https://github.com/ablealias/Delphi/wiki/FastMM-Memory-Manager-in-Delphi)
+
+
+20. [Static Binding Vs Dynamic (late) Binding of methods in Delphi](https://github.com/ablealias/Delphi/wiki/Static-Binding-Vs-Dynamic-(late)-Binding-of-methods-in-Delphi)
