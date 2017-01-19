@@ -1,6 +1,6 @@
 **Exception** allows you to interrupt a program’s normal flow of control. You can raise an exception in any
 function, procedure or method. Delphi has two statements for dealing with exceptions, the **`Try-Except-End`** and
-**`Try-Finally-End'** statements. The _Try-Except-End_ statement set up an exception handler that gets control when
+**`Try-Finally-End`** statements. The _Try-Except-End_ statement set up an exception handler that gets control when
 something goes wrong. The _Try-Finally-End_ statement does not handle exception explicitly, but guarantees
 that the code in `the finally part of the statement always run`, even if an exception is raised. Use Try-Except to
 deal with errors. Use Try-Finally when you have a resource that must be cleaned up properly, no matter what
